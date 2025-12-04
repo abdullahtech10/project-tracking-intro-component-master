@@ -1,13 +1,30 @@
 // import '../index.css'
+import { useRef } from "react"
+import { gsap } from "gsap";
+import { useGSAP } from "@gsap/react";
 
+gsap.registerPlugin(useGSAP);
 import Header from "../components/header"
 
+
+
 function Home() {
+    const container = useRef()
+    const hero = useRef()
+
+    useGSAP(() =>{
+        gsap.from('.hero', {
+            duration:2, 
+            opacity:0, 
+            y:'100%'
+        })
+    }, {scope:container})
+
     return (
-        <div className="container">
+        <div className="container" ref={container}>
             <Header />
 
-            <section className="flex justify-between items-center pl-[8%] min-h-[85vh] max-sm:flex-col-reverse max-sm:min-h-[70vh] max-sm:mt-8">
+            <section ref={hero} className="hero flex justify-between items-center pl-[8%] min-h-[85vh] max-sm:flex-col-reverse max-sm:min-h-[70vh] max-sm:mt-8">
                 <div className="max-sm:pr-[8%]">
                     <div 
                     className="flex gap-3 mb-3">
